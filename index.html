@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stockia — La Gestion Commerciale Réinventée</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#FFFFFF;--bg2:#F7F9FC;--bg3:#EEF2F7;
+            --blue:#1565C0;--blue-l:#42A5F5;--blue-xl:#64B5F6;--blue-soft:#E3F2FD;
+            --dark:#0B1120;--dark2:#1A2332;
+            --txt:#1A2332;--txt2:#4A5568;--txt3:#718096;
+            --gold:#E8A308;--gold-l:#FFD54F;
+            --border:rgba(0,0,0,0.06);
+            --shadow-sm:0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md:0 8px 30px rgba(0,0,0,0.06);
+            --shadow-lg:0 20px 60px rgba(0,0,0,0.08);
+            --shadow-blue:0 8px 30px rgba(21,101,192,0.15);
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+        /* ══════ HEADER ══════ */
+        header{
+            position:fixed;top:0;left:0;right:0;z-index:1000;
+            background:rgba(255,255,255,0.82);
+            backdrop-filter:blur(40px) saturate(200%);
+            -webkit-backdrop-filter:blur(40px) saturate(200%);
+            border-bottom:1px solid rgba(0,0,0,0.04);
+            transition:all .4s ease;
+        }
+        header.scrolled{background:rgba(255,255,255,0.95);box-shadow:0 1px 40px rgba(0,0,0,0.06)}
+        .nav-inner{
+            max-width:1200px;margin:0 auto;padding:.9rem 1.5rem;
+            display:flex;justify-content:space-between;align-items:center;
+        }
+        .nav-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+        .nav-brand-icon{
+            width:38px;height:38px;border-radius:10px;overflow:hidden;
+            background:linear-gradient(135deg,var(--blue-soft),#BBDEFB);
+            display:flex;align-items:center;justify-content:center;
+            box-shadow:0 3px 10px rgba(21,101,192,0.15);flex-shrink:0;
+        }
+        .nav-brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+        .nav-brand-icon-fallback{font-size:1rem;font-weight:900;color:var(--blue);letter-spacing:-1px}
+        .nav-brand-text{display:flex;flex-direction:column;line-height:1.1}
+        .nav-brand-name{font-size:1.2rem;font-weight:900;letter-spacing:-1px;color:var(--dark)}
+        .nav-brand-tag{font-size:.55rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt3);margin-top:1px}
+        .nav-right{display:flex;align-items:center;gap:1.5rem}
+        .nav-links{display:flex;gap:.4rem;align-items:center}
+        .nav-link{
+            color:var(--txt);text-decoration:none;font-size:.82rem;font-weight:600;
+            transition:all .3s;position:relative;padding:.4rem .9rem;border-radius:50px;
+            letter-spacing:-.1px;
+        }
+        .nav-link:hover{color:var(--blue);background:var(--blue-soft)}
+        .nav-link:active{transform:scale(.97)}
+        .btn-download-nav{
+            background:linear-gradient(135deg,var(--blue),var(--blue-l));color:white;
+            padding:.55rem 1.3rem;border-radius:50px;font-size:.82rem;font-weight:600;
+            border:none;cursor:pointer;transition:all .3s;
+            box-shadow:0 3px 12px rgba(21,101,192,0.2);
+            display:flex;align-items:center;gap:.4rem;white-space:nowrap;
+        }
+        .btn-download-nav:hover{transform:translateY(-2px);box-shadow:var(--shadow-blue)}
+        .btn-download-nav svg{width:14px;height:14px}
+
+        /* Hamburger Menu - Mobile */
+        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;z-index:1001}
+        .hamburger span{width:22px;height:2px;background:var(--dark);border-radius:2px;transition:all .3s}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+        .hamburger.active span:nth-child(2){opacity:0}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+        /* ══════ HERO ══════ */
+        .hero{
+            padding:6rem 1.5rem 2.5rem;
+            display:flex;flex-direction:column;align-items:center;text-align:center;
+            position:relative;overflow:hidden;
+            background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+        }
+        .hero::before{
+            content:'';position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
+            width:600px;height:600px;
+            background:radial-gradient(circle,rgba(21,101,192,0.05) 0%,transparent 70%);
+            animation:hPulse 8s ease-in-out infinite;pointer-events:none;
+        }
+        @keyframes hPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.4}50%{transform:translate(-50%,-50%) scale(1.1);opacity:.7}}
+        .hero-inner{position:relative;z-index:1;max-width:820px}
+        .hero-badge{
+            display:inline-flex;align-items:center;gap:.5rem;
+            padding:.4rem 1.1rem;border-radius:50px;
+            background:var(--blue-soft);border:1px solid rgba(21,101,192,0.12);
+            font-size:.78rem;font-weight:600;color:var(--blue);margin-bottom:1.2rem;
+            animation:fInUp .7s ease-out;
+        }
+        .hero-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);animation:blink 2s infinite}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+        .hero h1{
+            font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.08;
+            letter-spacing:-1.5px;color:var(--dark);margin-bottom:1rem;
+            animation:fInUp .7s ease-out .1s both;
+        }
+        .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--blue),var(--blue-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero-sub{
+            font-size:clamp(.95rem,2vw,1.15rem);color:var(--txt2);margin-bottom:1.8rem;
+            font-weight:400;line-height:1.7;max-width:640px;margin-left:auto;margin-right:auto;
+            animation:fInUp .7s ease-out .2s both;
+        }
+        .hero-actions{display:flex;flex-direction:column;align-items:center;gap:.8rem;animation:fInUp .7s ease-out .3s both}
+        .btn-hero{
+            background:linear-gradient(135deg,var(--blue),var(--blue-l));color:white;
+            padding:1rem 2.5rem;border-radius:60px;font-size:1.05rem;font-weight:700;
+            border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.7rem;
+            box-shadow:0 8px 30px rgba(21,101,192,0.25);transition:all .4s cubic-bezier(.4,0,.2,1);
+            position:relative;overflow:hidden;
+        }
+        .btn-hero::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .6s}
+        .btn-hero:hover::before{left:100%}
+        .btn-hero:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(21,101,192,0.35)}
+        .btn-hero svg{width:18px;height:18px}
+        .hero-meta{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:center}
+        .hero-meta-item{display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--txt3);font-weight:500}
+        .hero-meta-item svg{width:14px;height:14px;color:var(--blue)}
+
+        /* ══════ BRAND BAR ══════ */
+        .brand-bar{display:flex;align-items:center;justify-content:center;gap:1.5rem;padding:1.5rem;flex-wrap:wrap}
+        .brand-logo-wrap{
+            display:flex;align-items:center;gap:.8rem;
+            padding:.5rem 1rem .5rem .5rem;
+            background:var(--bg);border-radius:14px;border:1px solid var(--border);
+            box-shadow:var(--shadow-sm);
+        }
+        .brand-logo-img{width:42px;height:42px;border-radius:10px;object-fit:cover;background:var(--bg3)}
+        img[src=""].brand-logo-img{display:block;background:linear-gradient(135deg,var(--blue-soft),#BBDEFB)}
+        .brand-logo-info{display:flex;flex-direction:column}
+        .brand-logo-name{font-size:1rem;font-weight:800;color:var(--dark);letter-spacing:-.5px}
+        .brand-logo-ver{font-size:.65rem;color:var(--txt3);font-weight:500}
+        .brand-rating{
+            display:inline-flex;align-items:center;gap:.5rem;
+            padding:.45rem .9rem;border-radius:50px;
+            background:linear-gradient(135deg,#FFFDF5,#FFF8E1);
+            border:1px solid rgba(232,163,8,.15);
+        }
+        .brand-stars{display:flex;gap:2px}
+        .brand-stars svg{width:16px;height:16px;filter:drop-shadow(0 1px 2px rgba(232,163,8,.3))}
+        .brand-rate-num{font-size:.9rem;font-weight:800;color:var(--gold)}
+
+        /* ══════ SECTION COMMON ══════ */
+        .sec{max-width:1200px;margin:0 auto;padding:3rem 1.5rem;position:relative;z-index:1}
+        .sec-title{text-align:center;font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:900;margin-bottom:.5rem;letter-spacing:-1px;color:var(--dark)}
+        .sec-sub{text-align:center;font-size:.88rem;color:var(--txt3);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+        /* ══════ SUPER-POUVOIRS — ILLUSTRATIONS N&B ══════ */
+        .features-bg{background:var(--bg2)}
+        .sp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+        .sp-card{
+            background:var(--bg);border-radius:18px;overflow:hidden;
+            border:1px solid var(--border);box-shadow:var(--shadow-sm);
+            transition:all .5s cubic-bezier(.4,0,.2,1);position:relative;
+        }
+        .sp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+        .sp-visual{
+            width:100%;height:180px;display:flex;align-items:center;justify-content:center;
+            position:relative;overflow:hidden;background:#FAFAFA;
+        }
+        .sp-visual img{width:100%;height:100%;object-fit:cover}
+        .sp-visual svg{width:140px;height:140px;position:relative;z-index:2}
+        .sp-body{padding:1.2rem 1.3rem 1.5rem}
+        .sp-num{font-size:.6rem;font-weight:800;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.3rem}
+        .sp-title{font-size:1.05rem;font-weight:800;margin-bottom:.4rem;color:var(--dark);letter-spacing:-.3px}
+        .sp-desc{font-size:.8rem;color:var(--txt2);line-height:1.5}
+
+        /* ══════ CARROUSEL ══════ */
+        .gallery-wrap{padding:3rem 0;background:var(--bg);position:relative;z-index:1;overflow:hidden}
+        .carousel-viewport{position:relative;width:100%}
+        .carousel-track{
+            display:flex;gap:.8rem;padding:.5rem 1.5rem 1.5rem;
+            overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+            -webkit-overflow-scrolling:touch;scrollbar-width:none;
+        }
+        .carousel-track::-webkit-scrollbar{display:none}
+        .c-item{
+            flex:0 0 220px;scroll-snap-align:start;border-radius:16px;overflow:hidden;
+            position:relative;aspect-ratio:9/16;
+            background:linear-gradient(160deg,var(--blue-soft),var(--bg3));
+            border:1px solid var(--border);box-shadow:var(--shadow-sm);
+            transition:all .4s cubic-bezier(.4,0,.2,1);
+        }
+        .c-item:hover{transform:scale(1.02);box-shadow:var(--shadow-md)}
+        .c-item img{width:100%;height:100%;object-fit:cover}
+        img[src=""].c-item-img{display:none}
+        .c-item:has(img[src=""]){display:flex;align-items:center;justify-content:center}
+        .c-item:has(img[src=""])::after{content:attr(data-label);font-size:.8rem;font-weight:600;color:var(--blue);opacity:.35;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+        .c-label{
+            position:absolute;bottom:0;left:0;right:0;padding:1.5rem .8rem .6rem;
+            background:linear-gradient(to top,rgba(11,17,32,.8),transparent);
+            color:white;font-weight:600;font-size:.75rem;letter-spacing:.3px;z-index:2;
+        }
+        .carousel-controls{display:flex;justify-content:center;gap:.6rem;margin-top:.8rem}
+        .c-btn{
+            width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid var(--border);
+            box-shadow:var(--shadow-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;
+            transition:all .3s;color:var(--txt);
+        }
+        .c-btn:hover{background:var(--blue);color:white;border-color:var(--blue);box-shadow:var(--shadow-blue)}
+        .c-btn svg{width:16px;height:16px}
+
+        /* ══════ TARIFS ══════ */
+        .pricing-bg{background:var(--bg2)}
+        .pr-grid{display:grid;grid-template-columns:1fr;gap:1rem;align-items:start}
+        .pr-card{
+            background:var(--bg);border-radius:18px;padding:1.8rem 1.5rem;text-align:center;
+            border:1px solid var(--border);box-shadow:var(--shadow-sm);
+            transition:all .5s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;
+        }
+        .pr-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+        .pr-card.featured{
+            border-color:rgba(232,163,8,.2);
+            background:linear-gradient(180deg,#FFFDF7,var(--bg));
+            box-shadow:0 10px 35px rgba(232,163,8,.1);
+        }
+        .pr-pop{
+            position:absolute;top:.8rem;right:.8rem;
+            padding:.25rem .7rem;border-radius:50px;
+            background:linear-gradient(135deg,var(--gold),#FF8F00);
+            color:white;font-size:.6rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+            box-shadow:0 3px 10px rgba(232,163,8,.3);
+        }
+        .pr-icon{width:48px;height:48px;margin:0 auto 1rem;border-radius:14px;display:flex;align-items:center;justify-content:center}
+        .pr-icon svg{width:48px;height:48px}
+        .pr-name{font-size:1.05rem;font-weight:800;margin-bottom:.5rem;color:var(--dark);letter-spacing:-.3px}
+        .pr-price{font-size:2.2rem;font-weight:900;color:var(--blue);letter-spacing:-1.5px;margin-bottom:.2rem}
+        .pr-card.featured .pr-price{color:var(--gold)}
+        .pr-period{color:var(--txt3);font-size:.78rem;margin-bottom:1.2rem}
+        .pr-features{list-style:none;text-align:left;margin:1rem 0}
+        .pr-features li{padding:.5rem 0;color:var(--txt2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem;font-size:.8rem}
+        .pr-features li:last-child{border-bottom:none}
+        .pr-check{width:16px;height:16px;flex-shrink:0}
+        .pr-btn{
+            width:100%;padding:.8rem 1.3rem;border-radius:50px;font-size:.88rem;font-weight:700;
+            border:none;cursor:pointer;transition:all .3s;
+            background:linear-gradient(135deg,var(--blue),var(--blue-l));color:white;
+            box-shadow:0 5px 18px rgba(21,101,192,.15);margin-top:.4rem;
+        }
+        .pr-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-blue)}
+        .pr-card.featured .pr-btn{background:linear-gradient(135deg,var(--gold),#FF8F00);box-shadow:0 5px 18px rgba(232,163,8,.2)}
+
+        /* ══════ SPIRALE AGENCE ══════ */
+        .agence-bg{background:var(--bg)}
+        .ag-inner{max-width:800px;margin:0 auto;text-align:center}
+        .ag-title{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:900;margin-bottom:.6rem;color:var(--dark);letter-spacing:-1px}
+        .ag-text{font-size:.92rem;color:var(--txt2);line-height:1.7;margin-bottom:.8rem;font-weight:300}
+        .ag-values{display:flex;justify-content:center;gap:.8rem;margin-top:1.5rem;flex-wrap:wrap}
+        .ag-val{
+            display:flex;flex-direction:column;align-items:center;gap:.6rem;
+            padding:1.2rem;background:var(--bg);border-radius:16px;border:1px solid var(--border);
+            box-shadow:var(--shadow-sm);transition:all .4s;flex:1;min-width:140px;max-width:200px;
+        }
+        .ag-val:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:rgba(21,101,192,.12)}
+        .ag-val-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+        .ag-val-icon svg{width:46px;height:46px}
+        .ag-val-title{font-size:.9rem;font-weight:800;color:var(--dark)}
+        .ag-val-desc{font-size:.7rem;color:var(--txt3);line-height:1.4}
+
+        /* ══════ CTA FINAL ══════ */
+        .cta-section{
+            padding:3rem 1.5rem;text-align:center;
+            background:linear-gradient(135deg,var(--dark),var(--dark2));
+            position:relative;overflow:hidden;z-index:1;
+        }
+        .cta-section::before{
+            content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+            background:radial-gradient(ellipse at 50% 50%,rgba(21,101,192,.15),transparent 70%);
+        }
+        .cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+        .cta-title{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:900;color:white;margin-bottom:.6rem;letter-spacing:-1px}
+        .cta-sub{font-size:.88rem;color:rgba(255,255,255,.6);margin-bottom:1.2rem;line-height:1.7}
+        .cta-btn{
+            display:inline-flex;align-items:center;gap:.6rem;
+            background:linear-gradient(135deg,var(--blue),var(--blue-l));color:white;
+            padding:.9rem 2.2rem;border-radius:60px;font-size:.95rem;font-weight:700;
+            border:none;cursor:pointer;box-shadow:0 8px 30px rgba(21,101,192,.3);transition:all .4s;
+        }
+        .cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(21,101,192,.45)}
+
+        /* ══════ FOOTER ══════ */
+        footer{background:var(--bg);padding:1.2rem 1.5rem;text-align:center;border-top:1px solid var(--border);position:relative;z-index:1}
+        .copyright{color:var(--txt3);font-size:.75rem;cursor:pointer;transition:color .3s;font-weight:400}
+        .copyright:hover{color:var(--blue)}
+
+        /* ══════ WHATSAPP ══════ */
+        .wa-float{
+            position:fixed;bottom:1.5rem;right:1.5rem;width:52px;height:52px;
+            background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;
+            box-shadow:0 5px 20px rgba(37,211,102,.35);z-index:999;text-decoration:none;
+            transition:all .4s cubic-bezier(.4,0,.2,1);
+        }
+        .wa-float:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(37,211,102,.5)}
+        .wa-float svg{width:28px;height:28px;fill:white}
+        .wa-pulse{position:absolute;width:100%;height:100%;border-radius:50%;background:rgba(37,211,102,.3);animation:waP 2s ease-out infinite}
+        @keyframes waP{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.5);opacity:0}}
+
+        /* ══════ ANIMATIONS ══════ */
+        @keyframes fInUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+        .reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+
+        /* ══════ MODAL ══════ */
+        .modal{display:none;position:fixed;inset:0;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);z-index:2000;align-items:center;justify-content:center;padding:1.5rem}
+        .modal.active{display:flex}
+        .modal-content{background:var(--bg);border-radius:18px;max-width:800px;width:100%;max-height:90vh;overflow-y:auto;padding:2rem;position:relative;border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+        .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--txt3);font-size:1.6rem;cursor:pointer;transition:all .3s;line-height:1}
+        .modal-close:hover{color:var(--blue);transform:rotate(90deg)}
+        .modal-title{font-size:1.6rem;font-weight:900;margin-bottom:.4rem;color:var(--dark);letter-spacing:-.5px}
+        .modal-sub{color:var(--txt2);margin-bottom:1.2rem;font-size:.88rem}
+        .admin-login{margin-bottom:1.2rem}
+        .fg{margin-bottom:1rem}
+        .fl{display:block;color:var(--dark);font-weight:700;margin-bottom:.35rem;font-size:.82rem}
+        .fi{width:100%;padding:.8rem;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--dark);font-size:.85rem;transition:all .3s;font-family:'Inter',sans-serif}
+        .fi:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,101,192,.08);background:#fff}
+        .btn-s{background:linear-gradient(135deg,var(--blue),var(--blue-l));color:white;padding:.8rem 1.5rem;border-radius:50px;border:none;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .3s;margin-right:.5rem;box-shadow:0 3px 12px rgba(21,101,192,.15)}
+        .btn-s:hover{transform:translateY(-2px);box-shadow:var(--shadow-blue)}
+        .btn-t{background:transparent;color:var(--txt2);padding:.8rem 1.5rem;border-radius:50px;border:1px solid var(--border);font-size:.88rem;font-weight:700;cursor:pointer;transition:all .3s}
+        .btn-t:hover{color:var(--blue);border-color:var(--blue)}
+        .admin-panel{display:none}
+        .admin-panel.active{display:block}
+        .sd{margin:1.2rem 0;padding:.8rem 0;border-top:1px solid var(--border);color:var(--txt3);font-weight:600;text-align:center;font-size:.8rem;letter-spacing:.5px}
+        .ip{margin-top:.5rem;padding:.8rem;background:var(--bg2);border-radius:10px;min-height:70px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+        .ip img{max-width:100%;max-height:120px;border-radius:8px}
+        .ph{color:var(--txt3);font-size:.78rem}
+        .admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+        .stat-card{background:var(--bg2);border-radius:12px;padding:1rem;text-align:center;border:1px solid var(--border)}
+        .stat-number{font-size:1.8rem;font-weight:900;color:var(--blue);letter-spacing:-1px;line-height:1.2}
+        .stat-label{font-size:.68rem;color:var(--txt3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:.25rem}
+
+        /* ══════ MOBILE RESPONSIVE ══════ */
+        @media(max-width:1024px){
+            .sp-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media(max-width:768px){
+            /* Header mobile */
+            .nav-inner{padding:.8rem 1rem}
+            .nav-brand-name{font-size:1.1rem}
+            .nav-brand-tag{font-size:.5rem;letter-spacing:1px}
+            .nav-brand-icon{width:34px;height:34px;border-radius:8px}
+            
+            /* Hamburger */
+            .hamburger{display:flex}
+            .nav-right{
+                position:fixed;top:0;right:-100%;width:75%;max-width:300px;height:100vh;
+                background:white;flex-direction:column;align-items:flex-start;
+                padding:5rem 2rem 2rem;gap:1rem;
+                box-shadow:-5px 0 30px rgba(0,0,0,0.1);
+                transition:right .3s ease;z-index:1000;
+            }
+            .nav-right.active{right:0}
+            .nav-links{flex-direction:column;width:100%;gap:.3rem}
+            .nav-link{width:100%;text-align:left;padding:.7rem 1rem;font-size:.9rem}
+            .btn-download-nav{width:100%;justify-content:center;padding:.7rem 1.3rem;font-size:.85rem}
+            
+            /* Overlay */
+            .nav-overlay{
+                display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);
+                z-index:999;opacity:0;transition:opacity .3s;
+            }
+            .nav-overlay.active{display:block;opacity:1}
+            
+            /* Hero */
+            .hero{padding:5rem 1.2rem 2rem}
+            .hero h1{font-size:1.8rem;letter-spacing:-1px}
+            .hero-sub{font-size:.9rem;margin-bottom:1.5rem}
+            .btn-hero{padding:.9rem 2rem;font-size:.95rem}
+            .hero-meta{gap:1rem}
+            .hero-meta-item{font-size:.75rem}
+            
+            /* Sections */
+            .sec{padding:2.5rem 1.2rem}
+            .sec-title{font-size:1.4rem;margin-bottom:.4rem}
+            .sec-sub{font-size:.82rem;margin-bottom:1.5rem}
+            
+            /* Super-pouvoirs */
+            .sp-grid{grid-template-columns:1fr;gap:.8rem}
+            .sp-visual{height:160px}
+            .sp-visual svg{width:120px;height:120px}
+            .sp-body{padding:1rem 1.1rem 1.3rem}
+            .sp-title{font-size:.95rem}
+            .sp-desc{font-size:.75rem}
+            
+            /* Carousel */
+            .c-item{flex:0 0 180px}
+            
+            /* Tarifs */
+            .pr-card{padding:1.5rem 1.2rem}
+            .pr-price{font-size:1.9rem}
+            .pr-features li{font-size:.75rem;padding:.4rem 0}
+            
+            /* Agence */
+            .ag-values{flex-direction:column;align-items:center}
+            .ag-val{max-width:100%;width:100%}
+            
+            /* CTA */
+            .cta-section{padding:2.5rem 1.2rem}
+            .cta-title{font-size:1.4rem}
+            .cta-sub{font-size:.82rem}
+            .cta-btn{padding:.8rem 1.8rem;font-size:.88rem}
+            
+            /* WhatsApp */
+            .wa-float{bottom:1.2rem;right:1.2rem;width:48px;height:48px}
+            .wa-float svg{width:26px;height:26px}
+            
+            /* Modal */
+            .modal{padding:1rem}
+            .modal-content{padding:1.5rem;border-radius:16px}
+            .modal-title{font-size:1.4rem}
+            .stat-number{font-size:1.5rem}
+        }
+        @media(max-width:380px){
+            .hero h1{font-size:1.6rem}
+            .btn-hero{padding:.8rem 1.8rem;font-size:.88rem}
+            .sp-visual{height:140px}
+            .sp-visual svg{width:100px;height:100px}
+            .c-item{flex:0 0 160px}
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<header id="header">
+    <div class="nav-inner">
+        <a href="#" class="nav-brand">
+            <div class="nav-brand-icon" id="headerLogoWrap">
+                <span class="nav-brand-icon-fallback" id="headerLogoFallback">S</span>
+            </div>
+            <div class="nav-brand-text">
+                <span class="nav-brand-name">STOCKIA</span>
+                <span class="nav-brand-tag">Gestion Commerciale</span>
+            </div>
+        </a>
+        <div class="nav-overlay" id="navOverlay"></div>
+        <div class="nav-right" id="navRight">
+            <nav class="nav-links">
+                <a href="#features" class="nav-link">Fonctionnalités</a>
+                <a href="#gallery" class="nav-link">Aperçu</a>
+                <a href="#pricing" class="nav-link">Tarifs</a>
+                <a href="#agence" class="nav-link">Agence</a>
+            </nav>
+            <button class="btn-download-nav" id="downloadBtn">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16L7 11H10V4H14V11H17L12 16Z" fill="currentColor"/><path d="M20 18H4V20H20V18Z" fill="currentColor"/></svg>
+                Télécharger
+            </button>
+        </div>
+        <button class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge"><span class="hero-badge-dot"></span> Conçu pour les commerçants africains</div>
+        <h1>Gérez votre commerce comme un <em>vrai patron</em>.</h1>
+        <p class="hero-sub">Stockia centralise vos ventes, votre stock, vos clients et vos rapports — dans une seule application intuitive, pensée pour le terrain.</p>
+        <div class="hero-actions">
+            <button class="btn-hero" id="heroDownloadBtn">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16L7 11H10V4H14V11H17L12 16Z" fill="currentColor"/><path d="M20 18H4V20H20V18Z" fill="currentColor"/></svg>
+                Télécharger gratuitement
+            </button>
+            <div class="hero-meta">
+                <span class="hero-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>
+                    3 jours offerts
+                </span>
+                <span class="hero-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>
+                    Sans carte bancaire
+                </span>
+                <span class="hero-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>
+                    Installation en 30s
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════ BRAND BAR ══════ -->
+<div class="brand-bar reveal">
+    <div class="brand-logo-wrap">
+        <img src="" alt="Stockia" class="brand-logo-img" id="mainLogo">
+        <div class="brand-logo-info">
+            <span class="brand-logo-name">Stockia</span>
+            <span class="brand-logo-ver" id="logoVersion">V3.0.0</span>
+        </div>
+    </div>
+    <div class="brand-rating">
+        <div class="brand-stars">
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="rsg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FFA000"/></linearGradient></defs><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="url(#rsg1)"/></svg>
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="rsg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FFA000"/></linearGradient></defs><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="url(#rsg2)"/></svg>
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="rsg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FFA000"/></linearGradient></defs><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="url(#rsg3)"/></svg>
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="rsg4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FFA000"/></linearGradient></defs><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="url(#rsg4)"/></svg>
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="rsg5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="60%" stop-color="#FFA000"/><stop offset="100%" stop-color="#D0D0D0"/></linearGradient></defs><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="url(#rsg5)"/></svg>
+        </div>
+        <div><div class="brand-rate-num">4.8<span style="font-size:.65rem;color:var(--txt3)">/5</span></div></div>
+    </div>
+</div>
+
+<!-- ══════ SUPER-POUVOIRS — ILLUSTRATIONS N&B ══════ -->
+<div class="features-bg">
+    <section class="sec" id="features">
+        <h2 class="sec-title reveal">Tout ce qu'il faut. Rien de superflu.</h2>
+        <p class="sec-sub reveal">Quatre modules puissants, pensés pour les commerçants qui n'ont pas le temps de perdre.</p>
+        <div class="sp-grid">
+            <!-- SCAN INSTANTANÉ — Téléphone + code-barres N&B -->
+            <div class="sp-card reveal">
+                <div class="sp-visual">
+                    <img src="" alt="Scan Instantané" id="sticker1">
+                </div>
+                <div class="sp-body">
+                    <div class="sp-num">Module 01</div>
+                    <h3 class="sp-title">Scan Instantané</h3>
+                    <p class="sp-desc">Pointez, scanez, vendu. Ajoutez un produit en moins de 2 secondes.</p>
+                </div>
+            </div>
+            <!-- STOCK EN PILOTE AUTO — Étagères + synchronisation N&B -->
+            <div class="sp-card reveal">
+                <div class="sp-visual">
+                    <img src="" alt="Stock en Pilote Auto" id="sticker2">
+                </div>
+                <div class="sp-body">
+                    <div class="sp-num">Module 02</div>
+                    <h3 class="sp-title">Stock en Pilote Auto</h3>
+                    <p class="sp-desc">Fini les ruptures. Alertes en temps réel et commandes automatiques.</p>
+                </div>
+            </div>
+            <!-- CAISSE INTELLIGENTE — Terminal POS N&B -->
+            <div class="sp-card reveal">
+                <div class="sp-visual">
+                    <img src="" alt="Caisse Intelligente" id="sticker3">
+                </div>
+                <div class="sp-body">
+                    <div class="sp-num">Module 03</div>
+                    <h3 class="sp-title">Caisse Intelligente</h3>
+                    <p class="sp-desc">Espèces, carte, mobile money — tous les paiements en un endroit.</p>
+                </div>
+            </div>
+            <!-- VUE D'ENSEMBLE — Dashboard avec graphiques N&B -->
+            <div class="sp-card reveal">
+                <div class="sp-visual">
+                    <img src="" alt="Vue d\'Ensemble" id="sticker4">
+                </div>
+                <div class="sp-body">
+                    <div class="sp-num">Module 04</div>
+                    <h3 class="sp-title">Vue d'Ensemble</h3>
+                    <p class="sp-desc">Vos chiffres, vos tendances, vos décisions — tout s'éclaire.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ══════ GALERIE ══════ -->
+<section class="gallery-wrap" id="gallery">
+    <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem">
+        <h2 class="sec-title reveal">L'interface qui parle d'elle-même</h2>
+        <p class="sec-sub reveal">Parcourez les écrans clés de Stockia. Glissez pour explorer chaque fonction.</p>
+    </div>
+    <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+            <div class="c-item" data-label="Dashboard"><img src="" alt="Dashboard" id="capture1" class="c-item-img"><div class="c-label">Dashboard</div></div>
+            <div class="c-item" data-label="Caisse"><img src="" alt="Caisse" id="capture2" class="c-item-img"><div class="c-label">Caisse</div></div>
+            <div class="c-item" data-label="Stock"><img src="" alt="Stock" id="capture3" class="c-item-img"><div class="c-label">Gestion Stock</div></div>
+            <div class="c-item" data-label="Scan"><img src="" alt="Scan" id="capture4" class="c-item-img"><div class="c-label">Scan Code-barres</div></div>
+            <div class="c-item" data-label="Clients"><img src="" alt="Clients" id="capture5" class="c-item-img"><div class="c-label">Fiche Client</div></div>
+            <div class="c-item" data-label="Paramètres"><img src="" alt="Paramètres" id="capture6" class="c-item-img"><div class="c-label">Paramètres</div></div>
+        </div>
+        <div class="carousel-controls">
+            <button class="c-btn" id="carouselPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="c-btn" id="carouselNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+    </div>
+</section>
+
+<!-- ══════ TARIFS ══════ -->
+<div class="pricing-bg">
+    <section class="sec" id="pricing">
+        <h2 class="sec-title reveal">Un prix qui n'a rien d'intimidant</h2>
+        <p class="sec-sub reveal">Commencez gratuitement. Évoluez à votre rythme. Aucun engagement, aucune surprise.</p>
+        <div class="pr-grid">
+            <!-- ESSAI -->
+            <div class="pr-card reveal">
+                <div class="pr-icon">
+                    <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="52" height="52" rx="16" fill="#E3F2FD"/>
+                        <rect x="8" y="8" width="40" height="40" rx="12" fill="white" opacity="0.6"/>
+                        <path d="M28 16 C22 16 18 20 18 25 C18 30 22 33 25 35 L25 38 L31 38 L31 35 C34 33 38 30 38 25 C38 20 34 16 28 16Z" fill="#1565C0" opacity="0.8"/>
+                        <rect x="25" y="38" width="6" height="3" rx="1.5" fill="#1565C0" opacity="0.5"/>
+                        <path d="M26 25 Q28 21 30 25" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/>
+                        <line x1="28" y1="10" x2="28" y2="13" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                        <line x1="40" y1="16" x2="38" y2="18" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+                        <line x1="16" y1="16" x2="18" y2="18" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                </div>
+                <h3 class="pr-name">Découverte</h3>
+                <div class="pr-price">0$</div>
+                <div class="pr-period">3 jours — accès total, sans engagement</div>
+                <ul class="pr-features">
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E3F2FD"/><path d="M8 12l3 3 5-6" stroke="#1565C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tous les modules débloqués</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E3F2FD"/><path d="M8 12l3 3 5-6" stroke="#1565C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Support réactif inclus</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E3F2FD"/><path d="M8 12l3 3 5-6" stroke="#1565C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Aucune carte requise</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E3F2FD"/><path d="M8 12l3 3 5-6" stroke="#1565C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exportez vos données à tout moment</li>
+                </ul>
+                <button class="pr-btn" id="trialBtn">Démarrer l'essai</button>
+            </div>
+            <!-- ANNUEL -->
+            <div class="pr-card featured reveal">
+                <div class="pr-pop">Recommandé</div>
+                <div class="pr-icon">
+                    <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="52" height="52" rx="16" fill="#FFF8E1"/>
+                        <rect x="8" y="8" width="40" height="40" rx="12" fill="white" opacity="0.5"/>
+                        <path d="M18 34 L22 22 L26 28 L28 18 L30 28 L34 22 L38 34 Z" fill="#E8A308" opacity="0.9"/>
+                        <rect x="18" y="34" width="20" height="5" rx="2" fill="#E8A308"/>
+                        <circle cx="20" cy="16" r="2" fill="#FFD700" opacity="0.7"><animate attributeName="opacity" values="0.7;1;0.7" dur="1.5s" repeatCount="indefinite"/></circle>
+                        <circle cx="38" cy="14" r="1.5" fill="#FFD700" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/></circle>
+                        <circle cx="36" cy="20" r="1" fill="#FFD700" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="1.8s" repeatCount="indefinite"/></circle>
+                    </svg>
+                </div>
+                <h3 class="pr-name">Annuel — Le Malin</h3>
+                <div class="pr-price">59.99$</div>
+                <div class="pr-period">soit 4.99$/mois · vous économisez 17%</div>
+                <ul class="pr-features">
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFF8E1"/><path d="M8 12l3 3 5-6" stroke="#E8A308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tout le package premium</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFF8E1"/><path d="M8 12l3 3 5-6" stroke="#E8A308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mises à jour en avant-première</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFF8E1"/><path d="M8 12l3 3 5-6" stroke="#E8A308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Support prioritaire 24/7</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFF8E1"/><path d="M8 12l3 3 5-6" stroke="#E8A308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sauvegarde cloud chiffrée</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFF8E1"/><path d="M8 12l3 3 5-6" stroke="#E8A308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Session de formation offerte</li>
+                </ul>
+                <button class="pr-btn" id="annualBtn">Passer à l'annuel</button>
+            </div>
+            <!-- MENSUEL -->
+            <div class="pr-card reveal">
+                <div class="pr-icon">
+                    <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="52" height="52" rx="16" fill="#E3F2FD"/>
+                        <rect x="8" y="8" width="40" height="40" rx="12" fill="white" opacity="0.6"/>
+                        <rect x="16" y="20" width="24" height="20" rx="4" fill="#1565C0" opacity="0.85"/>
+                        <rect x="16" y="20" width="24" height="8" rx="4" fill="#1565C0"/>
+                        <line x1="22" y1="16" x2="22" y2="22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="34" y1="16" x2="34" y2="22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="23" cy="32" r="2" fill="white" opacity="0.5"/><circle cx="28" cy="32" r="2" fill="white" opacity="0.8"/>
+                        <circle cx="33" cy="32" r="2" fill="white" opacity="0.5"/><circle cx="23" cy="37" r="2" fill="white" opacity="0.3"/>
+                    </svg>
+                </div>
+                <h3 class="pr-name">Mensuel — Le Flexible</h3>
+                <div class="pr-price">5.99$</div>
+                <div class="pr-period">par mois — résiliable en un clic</div>
+                <ul class="pr-features">
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E3F2FD"/><path d="M8 12l3 3 5-6" stroke="#1565C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Fonctionnalités complètes</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E3F2FD"/><path d="M8 12l3 3 5-6" stroke="#1565C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Support technique inclus</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E3F2FD"/><path d="M8 12l3 3 5-6" stroke="#1565C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zéro engagement longue durée</li>
+                    <li><svg class="pr-check" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E3F2FD"/><path d="M8 12l3 3 5-6" stroke="#1565C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mises à jour automatiques</li>
+                </ul>
+                <button class="pr-btn" id="monthlyBtn">Choisir le mensuel</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ══════ SPIRALE AGENCE ══════ -->
+<section class="agence-bg" id="agence">
+    <div class="sec">
+        <div class="ag-inner">
+            <h2 class="ag-title reveal">Propulsé par Spirale Agence</h2>
+            <p class="ag-text reveal">Derrière Stockia se tient une équipe passionée — Spirale Agence conçoit des solutions digitales sur mesure pour les entreprises africaines qui refusent le statu quo.</p>
+            <p class="ag-text reveal">De la stratégie à la livraison, nous transformons vos ambitions en produits concrets, performants, durables.</p>
+            <div class="ag-values">
+                <div class="ag-val reveal">
+                    <div class="ag-val-icon">
+                        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="48" height="48" rx="14" fill="#E3F2FD"/>
+                            <path d="M26 10 C20 10 16 15 16 20 C16 24 18 27 21 29 L21 34 L31 34 L31 29 C34 27 36 24 36 20 C36 15 32 10 26 10Z" fill="#1565C0" opacity="0.85"/>
+                            <rect x="22" y="34" width="8" height="3" rx="1.5" fill="#1565C0" opacity="0.5"/>
+                            <path d="M23 20 Q26 15 29 20" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/>
+                            <line x1="26" y1="5" x2="26" y2="8" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/></line>
+                            <line x1="39" y1="12" x2="37" y2="14" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" begin="0.4s" repeatCount="indefinite"/></line>
+                            <line x1="13" y1="12" x2="15" y2="14" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" begin="0.8s" repeatCount="indefinite"/></line>
+                        </svg>
+                    </div>
+                    <div class="ag-val-title">Innovation</div>
+                    <div class="ag-val-desc">Des idées neuves, des outils de demain</div>
+                </div>
+                <div class="ag-val reveal">
+                    <div class="ag-val-icon">
+                        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="48" height="48" rx="14" fill="#E3F2FD"/>
+                            <path d="M26 8 L40 15 L40 26 C40 35 34 42 26 45 C18 42 12 35 12 26 L12 15 Z" fill="#1565C0" opacity="0.85"/>
+                            <path d="M20 25 L24 29 L33 20" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ag-val-title">Confiance</div>
+                    <div class="ag-val-desc">Sécurité et fiabilité, sans compromis</div>
+                </div>
+                <div class="ag-val reveal">
+                    <div class="ag-val-icon">
+                        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="48" height="48" rx="14" fill="#E3F2FD"/>
+                            <path d="M26 8 C26 8 34 14 34 26 L30 31 L22 31 L18 26 C18 14 26 8 26 8Z" fill="#1565C0" opacity="0.85"/>
+                            <circle cx="26" cy="20" r="3.5" fill="white" opacity="0.4"/>
+                            <path d="M18 26 L13 33 L18 31 Z" fill="#1565C0" opacity="0.6"/>
+                            <path d="M34 26 L39 33 L34 31 Z" fill="#1565C0" opacity="0.6"/>
+                            <path d="M22 31 Q24 38 26 41 Q28 38 30 31" fill="#E8A308" opacity="0.7">
+                                <animate attributeName="opacity" values="0.7;0.4;0.7" dur="0.4s" repeatCount="indefinite"/>
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="ag-val-title">Performance</div>
+                    <div class="ag-val-desc">Rapidité et résultats mesurables</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════ CTA FINAL ══════ -->
+<section class="cta-section">
+    <div class="cta-inner reveal">
+        <h2 class="cta-title">Prêt à faire décoller votre commerce ?</h2>
+        <p class="cta-sub">Rejoignez les commerçants qui ont déjà fait le choix de la modernité. Stockia vous attend — votre essai gratuit commence maintenant.</p>
+        <button class="cta-btn" id="ctaDownloadBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 16L7 11H10V4H14V11H17L12 16Z" fill="currentColor"/><path d="M20 18H4V20H20V18Z" fill="currentColor"/></svg>
+            Télécharger Stockia
+        </button>
+    </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+    <p class="copyright" id="copyrightBtn">© 2026 Spirale Agence</p>
+</footer>
+
+<!-- ══════ WHATSAPP ══════ -->
+<a href="https://wa.me/243808097202" target="_blank" class="wa-float" title="Contactez-nous sur WhatsApp">
+    <div class="wa-pulse"></div>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ══════ ADMIN MODAL ══════ -->
+<div class="modal" id="adminModal">
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <div class="admin-login" id="adminLogin">
+            <h2 class="modal-title">Portail Administrateur</h2>
+            <p class="modal-sub">Accédez à la configuration de votre vitrine</p>
+            <div class="fg"><label class="fl">Mot de passe</label><input type="password" class="fi" id="adminPassword" placeholder="Mot de passe administrateur"></div>
+            <button class="btn-s" id="loginBtn">Accéder</button>
+        </div>
+        <div class="admin-panel" id="adminPanel">
+            <h2 class="modal-title">Configuration</h2>
+            <p class="modal-sub">Gérez les visuels et paramètres de votre vitrine</p>
+            <div class="sd">─── Connexion établie ───</div>
+            <div class="fg"><label class="fl">Logo</label><input type="text" class="fi" id="logoUrl" placeholder="URL du logo"><div class="ip" id="logoPreview"><span class="ph">Aperçu</span></div></div>
+            <div class="sd">Super-Pouvoirs — Images</div>
+            <div class="fg"><label class="fl">Sticker 1 — Scan Instantané</label><input type="text" class="fi stickerUrl" data-id="sticker1" placeholder="URL image"><div class="ip stickerPrev" data-id="sticker1"><span class="ph">Aperçu</span></div></div>
+            <div class="fg"><label class="fl">Sticker 2 — Stock en Pilote Auto</label><input type="text" class="fi stickerUrl" data-id="sticker2" placeholder="URL image"><div class="ip stickerPrev" data-id="sticker2"><span class="ph">Aperçu</span></div></div>
+            <div class="fg"><label class="fl">Sticker 3 — Caisse Intelligente</label><input type="text" class="fi stickerUrl" data-id="sticker3" placeholder="URL image"><div class="ip stickerPrev" data-id="sticker3"><span class="ph">Aperçu</span></div></div>
+            <div class="fg"><label class="fl">Sticker 4 — Vue d'Ensemble</label><input type="text" class="fi stickerUrl" data-id="sticker4" placeholder="URL image"><div class="ip stickerPrev" data-id="sticker4"><span class="ph">Aperçu</span></div></div>
+            <div class="sd">Captures d'écran</div>
+            <div class="fg"><label class="fl">Capture 1 — Dashboard</label><input type="text" class="fi captureUrl" data-id="capture1" placeholder="URL image"><div class="ip capturePrev" data-id="capture1"><span class="ph">Aperçu</span></div></div>
+            <div class="fg"><label class="fl">Capture 2 — Caisse</label><input type="text" class="fi captureUrl" data-id="capture2" placeholder="URL image"><div class="ip capturePrev" data-id="capture2"><span class="ph">Aperçu</span></div></div>
+            <div class="fg"><label class="fl">Capture 3 — Stock</label><input type="text" class="fi captureUrl" data-id="capture3" placeholder="URL image"><div class="ip capturePrev" data-id="capture3"><span class="ph">Aperçu</span></div></div>
+            <div class="fg"><label class="fl">Capture 4 — Scan</label><input type="text" class="fi captureUrl" data-id="capture4" placeholder="URL image"><div class="ip capturePrev" data-id="capture4"><span class="ph">Aperçu</span></div></div>
+            <div class="fg"><label class="fl">Capture 5 — Clients</label><input type="text" class="fi captureUrl" data-id="capture5" placeholder="URL image"><div class="ip capturePrev" data-id="capture5"><span class="ph">Aperçu</span></div></div>
+            <div class="fg"><label class="fl">Capture 6 — Paramètres</label><input type="text" class="fi captureUrl" data-id="capture6" placeholder="URL image"><div class="ip capturePrev" data-id="capture6"><span class="ph">Aperçu</span></div></div>
+            <div class="sd">APK</div>
+            <div class="fg"><label class="fl">Lien APK</label><input type="text" class="fi" id="apkUrl" placeholder="https://..."></div>
+            <div class="fg"><label class="fl">Version</label><input type="text" class="fi" id="version" placeholder="V3.0.0"></div>
+            <div class="sd">Statistiques</div>
+            <div class="admin-stats" id="adminStats">
+                <div class="stat-card">
+                    <div class="stat-number" id="statClicks">0</div>
+                    <div class="stat-label">Clics sur télécharger</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statVisits">0</div>
+                    <div class="stat-label">Visites sur la page</div>
+                </div>
+            </div>
+            <div class="fg" style="margin-top:.8rem"><button class="btn-t" id="resetStatsBtn" style="font-size:.75rem;padding:.5rem 1rem">Réinitialiser les compteurs</button></div>
+            <div style="margin-top:1.2rem">
+                <button class="btn-s" id="saveBtn">Enregistrer</button>
+                <button class="btn-t" id="previewBtn">Aperçu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const DC={logo:'',version:'V3.0.0',sticker1:'',sticker2:'',sticker3:'',sticker4:'',capture1:'',capture2:'',capture3:'',capture4:'',capture5:'',capture6:'',apkUrl:''};
+function lc(){const s=localStorage.getItem('stockiaConfig');return s?JSON.parse(s):DC}
+function sc(c){localStorage.setItem('stockiaConfig',JSON.stringify(c))}
+function ac(c){
+    if(c.logo){
+        document.getElementById('mainLogo').src=c.logo;
+        const hw=document.getElementById('headerLogoWrap');
+        const hf=document.getElementById('headerLogoFallback');
+        if(hf)hf.style.display='none';
+        let hi=hw.querySelector('img');
+        if(!hi){hi=document.createElement('img');hi.alt='Stockia';hw.appendChild(hi)}
+        hi.src=c.logo;
+    }
+    document.getElementById('logoVersion').textContent=c.version;
+    for(let i=1;i<=4;i++){const k='sticker'+i;if(c[k]){const el=document.getElementById(k);if(el)el.src=c[k]}}
+    for(let i=1;i<=6;i++){const k='capture'+i;if(c[k]){const el=document.getElementById(k);if(el)el.src=c[k]}}
+    window.apkUrl=c.apkUrl;
+}
+ac(lc());
+
+// Compteur de visites
+let visits=parseInt(localStorage.getItem('stockiaVisits')||'0')+1;
+localStorage.setItem('stockiaVisits',visits.toString());
+
+// Compteur de clics
+function incrementClicks(){
+    let clicks=parseInt(localStorage.getItem('stockiaClicks')||'0')+1;
+    localStorage.setItem('stockiaClicks',clicks.toString());
+}
+
+// Header scroll
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>50)});
+
+// Hamburger menu
+const hamburger=document.getElementById('hamburger');
+const navRight=document.getElementById('navRight');
+const navOverlay=document.getElementById('navOverlay');
+hamburger.addEventListener('click',()=>{
+    hamburger.classList.toggle('active');
+    navRight.classList.toggle('active');
+    navOverlay.classList.toggle('active');
+});
+navOverlay.addEventListener('click',()=>{
+    hamburger.classList.remove('active');
+    navRight.classList.remove('active');
+    navOverlay.classList.remove('active');
+});
+document.querySelectorAll('.nav-link').forEach(link=>{
+    link.addEventListener('click',()=>{
+        hamburger.classList.remove('active');
+        navRight.classList.remove('active');
+        navOverlay.classList.remove('active');
+    });
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Carousel - Navigation boutons + swipe tactile natif CSS
+const track=document.getElementById('carouselTrack');
+document.getElementById('carouselPrev').addEventListener('click',()=>track.scrollBy({left:-280,behavior:'smooth'}));
+document.getElementById('carouselNext').addEventListener('click',()=>track.scrollBy({left:280,behavior:'smooth'}));
+
+// Modal
+const modal=document.getElementById('adminModal');
+const adminLogin=document.getElementById('adminLogin');
+const adminPanel=document.getElementById('adminPanel');
+const adminPw=document.getElementById('adminPassword');
+document.getElementById('copyrightBtn').addEventListener('click',()=>{modal.classList.add('active');adminLogin.style.display='block';adminPanel.classList.remove('active')});
+document.getElementById('modalClose').addEventListener('click',()=>{modal.classList.remove('active');adminPw.value=''});
+modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('active');adminPw.value=''}});
+document.getElementById('loginBtn').addEventListener('click',()=>{
+    if(adminPw.value==='stockia2024'){adminLogin.style.display='none';adminPanel.classList.add('active');laf()}
+    else alert('Mot de passe incorrect');
+});
+function laf(){
+    const c=lc();
+    document.getElementById('logoUrl').value=c.logo;
+    document.getElementById('version').value=c.version;
+    document.querySelectorAll('.stickerUrl').forEach(inp=>{inp.value=c[inp.dataset.id]||''});
+    document.querySelectorAll('.captureUrl').forEach(inp=>{inp.value=c[inp.dataset.id]||''});
+    document.getElementById('apkUrl').value=c.apkUrl;
+    const clicks=parseInt(localStorage.getItem('stockiaClicks')||'0');
+    const v=parseInt(localStorage.getItem('stockiaVisits')||'0');
+    document.getElementById('statClicks').textContent=clicks;
+    document.getElementById('statVisits').textContent=v;
+    up();
+}
+function up(){
+    const lu=document.getElementById('logoUrl').value;
+    const lp=document.getElementById('logoPreview');
+    lp.innerHTML=lu?'<img src="'+lu+'" onerror="this.parentElement.innerHTML=\'<span class=ph>Erreur</span>\'">':'<span class="ph">Aperçu</span>';
+    document.querySelectorAll('.stickerUrl').forEach(inp=>{
+        const id=inp.dataset.id;const url=inp.value;
+        const p=document.querySelector('.stickerPrev[data-id="'+id+'"]');
+        p.innerHTML=url?'<img src="'+url+'" onerror="this.parentElement.innerHTML=\'<span class=ph>Erreur</span>\'">':'<span class="ph">Aperçu</span>';
+    });
+    document.querySelectorAll('.captureUrl').forEach(inp=>{
+        const id=inp.dataset.id;const url=inp.value;
+        const p=document.querySelector('.capturePrev[data-id="'+id+'"]');
+        p.innerHTML=url?'<img src="'+url+'" onerror="this.parentElement.innerHTML=\'<span class=ph>Erreur</span>\'">':'<span class="ph">Aperçu</span>';
+    });
+}
+document.querySelectorAll('.admin-panel input[type="text"]').forEach(i=>i.addEventListener('input',up));
+document.getElementById('saveBtn').addEventListener('click',()=>{
+    const nc={logo:document.getElementById('logoUrl').value,version:document.getElementById('version').value,apkUrl:document.getElementById('apkUrl').value};
+    document.querySelectorAll('.stickerUrl').forEach(inp=>{nc[inp.dataset.id]=inp.value});
+    document.querySelectorAll('.captureUrl').forEach(inp=>{nc[inp.dataset.id]=inp.value});
+    sc(nc);ac(nc);alert('Configuration enregistrée !');
+});
+document.getElementById('previewBtn').addEventListener('click',()=>{up();alert('Aperçu mis à jour !')});
+document.getElementById('resetStatsBtn').addEventListener('click',()=>{
+    if(confirm('Réinitialiser tous les compteurs ?')){
+        localStorage.setItem('stockiaClicks','0');
+        localStorage.setItem('stockiaVisits','0');
+        document.getElementById('statClicks').textContent='0';
+        document.getElementById('statVisits').textContent='0';
+        alert('Compteurs réinitialisés.');
+    }
+});
+
+// Downloads avec compteur
+function dl(){
+    incrementClicks();
+    const c=lc();
+    if(c.apkUrl)window.open(c.apkUrl,'_blank');
+    else alert("Lien APK non configuré.");
+}
+['downloadBtn','heroDownloadBtn','trialBtn','annualBtn','monthlyBtn','ctaDownloadBtn'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.addEventListener('click',dl);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+</body>
+</html>
